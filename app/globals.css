@@ -1,26 +1,46 @@
+/* ... (mantén lo que ya tenías de Tailwind y @theme) ... */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-fondoOscuro: #1A1A24;
+  --color-tarjetaOscura: #2A2A35;
+  --color-rosaSuave: #FFB5A7;
+  --color-rosaAcento: #F28482;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-fondoOscuro);
+  color: white;
+}
+
+/* --- TUS NUEVOS ESTILOS COMPLEMENTARIOS --- */
+
+/* Estilo para los inputs de texto y fecha */
+.input-custom {
+  @apply w-full bg-fondoOscuro p-3 rounded-xl border border-gray-700 focus:outline-none focus:border-rosaAcento transition-colors placeholder:text-gray-600;
+}
+
+/* Estilo para las tarjetas de cita */
+.card-custom {
+  @apply bg-tarjetaOscura p-5 rounded-2xl border border-gray-700/50 shadow-md;
+}
+
+/* Estilo para el botón de la cámara */
+.btn-camera {
+  @apply w-full border-2 border-rosaAcento text-rosaAcento py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer active:bg-rosaAcento active:text-fondoOscuro;
+}
+
+/* Forzar que el icono del calendario nativo sea blanco/rosado */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) sepia(100%) saturate(1000%) hue-rotate(310deg); /* Tinte rosado */
+  opacity: 0.6;
+}
+/* Ocultar barra de scroll pero mantener funcionalidad */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE y Edge */
+  scrollbar-width: none;  /* Firefox */
 }
